@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOFÍA — Cyberpunk</title>
+
+<style>
+:root {
+    --morado: #7a2cff;
+    --morado-oscuro: #3d1b6b;
+    --rosa: #ff4fa3;
+    --cian: #35ffe0;
+    --amarillo: #ffd447;
+    --fondo: #050010;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #2b0b63 0, #050010 45%, #000 100%);
+    color: #f7e9ff;
+    min-height: 100vh;
+}
+
+/* FONDO NEÓN */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      linear-gradient(120deg, rgba(122,44,255,0.18) 0, transparent 40%),
+      radial-gradient(circle at 10% 0%, rgba(255,79,163,0.25) 0, transparent 55%),
+      radial-gradient(circle at 90% 100%, rgba(53,255,224,0.18) 0, transparent 55%);
+    pointer-events: none;
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        135deg,
+        rgba(255,255,255,0.03) 0,
+        rgba(255,255,255,0.03) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    mix-blend-mode: soft-light;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* CONTENEDOR APP */
+.app {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 12px 32px;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, var(--morado), #ff4fa3);
+    padding: 18px 16px 14px;
+    border-radius: 18px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 0 25px rgba(122,44,255,0.7);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: 0 0 14px rgba(0,0,0,0.6);
+}
+
+header p {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.dedicatoria {
+    margin-top: 10px;
+    font-size: 0.78rem;
+    opacity: 0.9;
+}
+.dedicatoria span {
+    color: #ffe6ff;
+    font-weight: 600;
+}
+
+/* MENÚ SUPERIOR */
+nav {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+}
+
+nav button {
+    border: none;
+    padding: 7px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #fdfbff;
+    background: rgba(5,0,16,0.35);
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 0 10px rgba(0,0,0,0.45);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+nav button.activo {
+    background: linear-gradient(135deg, var(--morado), var(--rosa));
+    border-color: rgba(255,255,255,0.7);
+    box-shadow: 0 0 16px rgba(255,79,163,0.9);
+    transform: translateY(-1px) scale(1.03);
+}
+
+nav button:hover {
+    box-shadow: 0 0 14px rgba(255,255,255,0.6);
+}
+
+/* CONTENIDO */
+main {
+    margin-top: 18px;
+}
+
+/* SECCIONES */
+section {
+    display: none;
+    background: rgba(10,3,30,0.9);
+    border-radius: 18px;
+    padding: 18px 14px 20px;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 0 22px rgba(0,0,0,0.7);
+    backdrop-filter: blur(12px);
+}
+
+section.activa {
+    display: block;
+    animation: aparecer 0.25s ease-out;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* TÍTULOS */
+section h2 {
+    margin: 0 0 8px;
+    font-size: 1.2rem;
+    color: #fbe4ff;
+    text-shadow: 0 0 10px rgba(176,107,255,0.9);
+}
+
+section .sub {
+    font-size: 0.82rem;
+    color: #d7c4ff;
+    margin-bottom: 14px;
+}
+
+/* TARJETAS */
+.cards {
+    display: grid;
+    gap: 10px;
+}
+
+.card {
+    background: radial-gradient(circle at top left, rgba(122,44,255,0.35), rgba(10,3,30,0.95));
+    border-radius: 14px;
+    padding: 11px 10px 11px;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 0 16px rgba(0,0,0,0.7);
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 55%);
+    opacity: 0.7;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+}
+
+.card h3 {
+    margin: 0 0 4px;
+    font-size: 0.95rem;
+    color: #ffe9ff;
+}
+
+.card p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #f3ddff;
+}
+
+/* ETIQUETAS */
+.tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.4);
+    margin-bottom: 4px;
+    background: rgba(5,0,16,0.7);
+}
+
+/* COLORES POR SECCIÓN */
+.finanzas .card { border-left: 4px solid var(--amarillo); }
+.salud .card { border-left: 4px solid var(--cian); }
+.educacion .card { border-left: 4px solid #9cf; }
+.motivacion .card { border-left: 4px solid var(--rosa); }
+.recetas .card { border-left: 4px solid #ffb347; }
+.postres .card { border-left: 4px solid #ff9ad5; }
+.manualidades .card { border-left: 4px solid #7cf5a2; }
+.herramientas .card { border-left: 4px solid #9af; }
+.ayuda .card { border-left: 4px solid #fff; }
+
+/* LISTAS */
+ul {
+    padding-left: 18px;
+    margin: 4px 0 0;
+}
+li {
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+}
+
+/* BLOQUE RESUMEN */
+.bloque {
+    margin-top: 10px;
+    padding: 9px 9px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    background: rgba(0,0,0,0.55);
+    border: 1px dashed rgba(255,255,255,0.35);
+}
+
+/* PIE */
+footer {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 0.7rem;
+    color: #cbb3ff;
+    opacity: 0.9;
+}
+footer span {
+    color: #ffd447;
+}
+
+/* RESPONSIVE */
+@media (min-width: 640px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+</style>
+
+<script>
+function mostrarSeccion(id) {
+    document.querySelectorAll("section").forEach(s => s.classList.remove("activa"));
+    document.getElementById(id).classList.add("activa");
+
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("activo"));
+    const btn = document.querySelector('nav button[data-seccion="' + id + '"]');
+    if (btn) btn.classList.add("activo");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    mostrarSeccion("inicio");
+});
+</script>
+</head>
+
+<body>
+<div class="app">
+
+<header>
+    <h1>SOFÍA — Cyberpunk</h1>
+    <p>Guía ligera para tu familia en México: dinero, salud, estudio, comida y ánimo.</p>
+    <div class="dedicatoria">
+        Para <span>Gloria Ángeles</span>, <span>Germán Rangel</span> y toda la familia que lucha día a día.
+    </div>
+
+    <nav>
+        <button data-seccion="inicio" onclick="mostrarSeccion('inicio')" class="activo">Inicio</button>
+        <button data-seccion="finanzas" onclick="mostrarSeccion('finanzas')">Finanzas</button>
+        <button data-seccion="salud" onclick="mostrarSeccion('salud')">Salud</button>
+        <button data-seccion="educacion" onclick="mostrarSeccion('educacion')">Educación</button>
+        <button data-seccion="motivacion" onclick="mostrarSeccion('motivacion')">Motivación</button>
+        <button data-seccion="recetas" onclick="mostrarSeccion('recetas')">Recetas</button>
+        <button data-seccion="postres" onclick="mostrarSeccion('postres')">Postres</button>
+        <button data-seccion="manualidades" onclick="mostrarSeccion('manualidades')">Manualidades</button>
+        <button data-seccion="herramientas" onclick="mostrarSeccion('herramientas')">Herramientas</button>
+        <button data-seccion="ayuda" onclick="mostrarSeccion('ayuda')">Ayuda</button>
+    </nav>
+</header>
+
+<main>
+
+<!-- INICIO -->
+<section id="inicio" class="activa">
+    <h2>Bienvenida, familia</h2>
+    <p class="sub">
+        Esta versión de SOFÍA está pensada para usarse en celular, con internet lento y poco tiempo.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <span class="tag">¿Qué es SOFÍA?</span>
+            <h3>Una amiga digital para la familia</h3>
+            <p>
+                Aquí encuentran ideas simples para organizar dinero, cuidar la salud, estudiar,
+                cocinar rico y no rendirse aunque el día esté pesado.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Cómo usarla</span>
+            <h3>Un ratito al día</h3>
+            <p>
+                No es escuela, no es sermón. Es una herramienta: abran una sección, lean una tarjeta,
+                apliquen una idea. Mañana, otra.
+            </p>
+        </div>
+    </div>
+
+    <div class="bloque">
+        Si algo no se entiende o quieren que agreguemos temas nuevos (migración, trámites, trabajo),
+        se puede ampliar después sin borrar nada.
+    </div>
+</section>
+
+<!-- FINANZAS -->
+<section id="finanzas" class="finanzas">
+    <h2>Finanzas sencillas</h2>
+    <p class="sub">
+        No se trata de ser ricos, se trata de que el dinero alcance un poquito más cada semana.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <span class="tag">Paso 1</span>
+            <h3>Separar el dinero en sobres</h3>
+            <p>
+                Usen 4 sobres físicos: <b>Comida</b>, <b>Servicios</b>, <b>Escuela</b>, <b>Emergencias</b>.
+                Cuando llegue el dinero, repártanlo ahí. Lo que no está en el sobre, no se gasta.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Gasto hormiga</span>
+            <h3>Lo que se va de poquito en poquito</h3>
+            <p>
+                Anoten una semana todo lo que se gasta en refrescos, cigarros, dulces, apps, recargas extra.
+                Al final de la semana, sumen. Ese número asusta… y también se puede recortar.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Meta pequeña</span>
+            <h3>Primer ahorro: 100 pesos</h3>
+            <p>
+                No empiecen con “quiero ahorrar 10 mil”. Empiecen con 100. Cuando lo logren, otros 100.
+                El chiste es sentir que sí se puede, no frustrarse.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Ingresos extra</span>
+            <h3>Ideas rápidas para sacar un poco más</h3>
+            <ul>
+                <li>Vender postres caseros (gelatinas, flanes, bolis).</li>
+                <li>Ofrecer limpieza por horas a vecinos.</li>
+                <li>Cuidar niños por las tardes.</li>
+                <li>Armar combos de comida para llevar.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="bloque">
+        No es magia: es constancia. Un cambio pequeño, repetido muchas veces, cambia el mes completo.
+    </div>
+</section>
+
+<!-- SALUD -->
+<section id="salud" class="salud">
+    <h2>Salud básica en casa</h2>
+    <p class="sub">
+        No sustituye al doctor, pero ayuda a cuidar el cuerpo mientras se consigue cita o dinero.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <span class="tag">Agua</span>
+            <h3>Tomar más agua, menos refresco</h3>
+            <p>
+                Cambiar 1 vaso de refresco al día por 1 vaso de agua ya es un avance.
+                Menos azúcar, menos gasto, más salud.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Sueño</span>
+            <h3>Dormir un poco mejor</h3>
+            <p>
+                Traten de apagar la tele y el celular 20 minutos antes de dormir.
+                Ese ratito de silencio ayuda al cerebro a descansar más.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Señales de alarma</span>
+            <h3>Cuándo sí ir al médico</h3>
+            <ul>
+                <li>Dolor fuerte en el pecho o dificultad para respirar.</li>
+                <li>Fiebre alta que no baja con nada.</li>
+                <li>Dolor de cabeza muy intenso y repentino.</li>
+                <li>Vómito con sangre o heces negras.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <span class="tag">Movimiento</span>
+            <h3>Ejercicio sin gimnasio</h3>
+            <p>
+                10 minutos de caminar rápido alrededor de la casa, subir y bajar escaleras,
+                o bailar 3 canciones seguidas ya cuentan como ejercicio.
+            </p>
+        </div>
+    </div>
+
+    <div class="bloque">
+        Ante cualquier duda fuerte, lo correcto siempre es buscar un médico o centro de salud.
+    </div>
+</section>
+
+<!-- EDUCACIÓN -->
+<section id="educacion" class="educacion">
+    <h2>Educación y futuro</h2>
+    <p class="sub">
+        Aunque hoy el dinero sea justo, el conocimiento que se acumula no se pierde y abre puertas.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <span class="tag">Hábitos</span>
+            <h3>15 minutos al día</h3>
+            <p>
+                Elijan un tema: lectura, matemáticas, inglés, computación.  
+                Solo 15 minutos diarios, pero todos los días. Eso vale más que 3 horas un solo día.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Internet barato</span>
+            <h3>Usar el saldo con inteligencia</h3>
+            <ul>
+                <li>Descargar videos o PDFs cuando haya WiFi gratis.</li>
+                <li>Guardar páginas para leer sin conexión.</li>
+                <li>Evitar videos en alta calidad si solo se va a escuchar.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <span class="tag">Cursos</span>
+            <h3>Qué aprender primero</h3>
+            <p>
+                Para jóvenes: computación básica, inglés, algo de programación.  
+                Para adultos: manejo de dinero, ventas, cocina, oficios que se puedan cobrar.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Niños</span>
+            <h3>Hacer la tarea menos pesada</h3>
+            <p>
+                Dividan la tarea en bloques de 10 minutos con descansos cortos.
+                Feliciten el esfuerzo, no solo la calificación.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- MOTIVACIÓN -->
+<section id="motivacion" class="motivacion">
+    <h2>Motivación para días pesados</h2>
+    <p class="sub">
+        No todo se arregla con frases bonitas, pero a veces una palabra sostiene el día.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <span class="tag">Frase 1</span>
+            <h3>“Hoy no me rindo”</h3>
+            <p>
+                No tienes que resolver toda tu vida hoy. Solo no rendirte hoy. Mañana vemos.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Frase 2</span>
+            <h3>“Estoy haciendo lo mejor que puedo”</h3>
+            <p>
+                No eres floja, no eres tonto. Estás haciendo lo mejor que puedes con lo que tienes.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Familia</span>
+            <h3>Un equipo, no un enemigo</h3>
+            <p>
+                Cuando el dinero no alcanza, es fácil pelear.  
+                Intenten hablar como equipo: “¿qué podemos hacer juntos?” en vez de “tú tienes la culpa”.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Pequeñas victorias</span>
+            <h3>Celebrar lo chiquito</h3>
+            <p>
+                Si hoy se logró ahorrar 20 pesos, si hoy se cocinó en casa, si hoy se evitó una pelea,
+                eso también cuenta. Se vale sentirse orgulloso.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- RECETAS -->
+<section id="recetas" class="recetas">
+    <h2>Recetas saladas fáciles</h2>
+    <p class="sub">
+        Comida sencilla, barata y rendidora, pensada para familia grande.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <span class="tag">Comida</span>
+            <h3>Sopa de fideo con verduras</h3>
+            <ul>
+                <li>Fideo, jitomate, cebolla, ajo.</li>
+                <li>Una zanahoria y una papa en cubitos.</li>
+                <li>Freír el fideo, licuar jitomate con cebolla y ajo, agregar agua y verduras.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <span class="tag">Rápido</span>
+            <h3>Tacos de frijol con queso</h3>
+            <ul>
+                <li>Tortillas, frijoles refritos, queso rallado.</li>
+                <li>Calentar frijoles, poner en tortilla, agregar queso y doblar.</li>
+                <li>Dorar en comal con poquito aceite.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <span class="tag">Económico</span>
+            <h3>Arroz con huevo y verduras</h3>
+            <p>
+                Arroz blanco del día anterior, un huevo batido, jitomate y cebolla picados.
+                Sofreír todo junto, sazonar con sal y listo.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Tip</span>
+            <h3>Rendir la carne</h3>
+            <p>
+                Si hay poca carne molida, mézclenla con avena remojada o soya hidratada.
+                Rinde más para albóndigas o picadillo.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- POSTRES -->
+<section id="postres" class="postres">
+    <h2>Postres para vender o compartir</h2>
+    <p class="sub">
+        Dulces sencillos que se pueden hacer en casa y, si quieren, vender en el barrio.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <span class="tag">Gelatina</span>
+            <h3>Gelatina mosaico</h3>
+            <p>
+                Hacer 2 sabores de gelatina de colores, cortarlos en cubitos y mezclarlos con gelatina de leche.
+                Se ve bonita y rinde mucho.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Bolis</span>
+            <h3>Bolis de leche con sabor</h3>
+            <ul>
+                <li>Leche, azúcar, esencia de vainilla o fresa.</li>
+                <li>Mezclar, probar de dulce, vaciar en bolsitas y congelar.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <span class="tag">Flan</span>
+            <h3>Flan casero sencillo</h3>
+            <p>
+                Leche, huevos, azúcar y vainilla.  
+                Se puede hacer al baño María en la estufa si no hay horno.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Venta</span>
+            <h3>Cómo empezar a vender</h3>
+            <p>
+                Empiecen con 10–15 piezas, pregunten a vecinos y familiares.
+                Si se vende rápido, la siguiente vez hagan un poco más.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- MANUALIDADES -->
+<section id="manualidades" class="manualidades">
+    <h2>Manualidades útiles</h2>
+    <p class="sub">
+        Cosas bonitas que también pueden vender o usar en casa.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <span class="tag">Reciclaje</span>
+            <h3>Macetas con botes</h3>
+            <p>
+                Lavar botes de plástico, decorarlos con pintura o listones y usarlos como macetas.
+                Se pueden vender con plantitas pequeñas.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Organización</span>
+            <h3>Cajas decoradas</h3>
+            <p>
+                Forrar cajas de cartón con papel bonito o tela.  
+                Sirven para guardar ropa, juguetes o papeles importantes.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Niños</span>
+            <h3>Manualidades en familia</h3>
+            <p>
+                Un rato de recortar, pegar y pintar con los niños también es tiempo de calidad,
+                no solo “entretenimiento”.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- HERRAMIENTAS -->
+<section id="herramientas" class="herramientas">
+    <h2>Herramientas rápidas</h2>
+    <p class="sub">
+        Cosas simples que ayudan a organizarse mejor.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <span class="tag">Lista</span>
+            <h3>Lista de pendientes</h3>
+            <p>
+                Antes de dormir, anoten 3 cosas importantes para el día siguiente.
+                No 20, solo 3. Eso baja la ansiedad.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Calendario</span>
+            <h3>Fechas importantes</h3>
+            <p>
+                Tener un calendario en la pared con fechas de pagos, citas médicas y tareas de la escuela
+                evita sorpresas y recargos.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Contacto</span>
+            <h3>Números importantes</h3>
+            <p>
+                Apunten en papel (no solo en el celular) los números de emergencia, familia cercana
+                y vecinos de confianza.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- AYUDA -->
+<section id="ayuda" class="ayuda">
+    <h2>Ayuda y recordatorio</h2>
+    <p class="sub">
+        No están solos. Pedir ayuda no es debilidad, es inteligencia.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <span class="tag">Emocional</span>
+            <h3>Hablar con alguien</h3>
+            <p>
+                Si el día se siente demasiado pesado, hablen con alguien de confianza:
+                familia, amigo, vecina. Guardarse todo adentro duele más.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Redes</span>
+            <h3>Apoyos y programas</h3>
+            <p>
+                Revisen en su municipio si hay programas de apoyo: despensas, becas, consultas baratas.
+                A veces existen, pero nadie los anuncia bien.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="tag">Mensaje final</span>
+            <h3>Un día a la vez</h3>
+            <p>
+                No tienes que poder con todo hoy. Solo con este día.  
+                Mañana, volvemos a intentar.
+            </p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    SOFÍA — Hecha con cariño para la familia. <span>Un día a la vez.</span>
+</footer>
+
+</div>
+</body>
+</html>
